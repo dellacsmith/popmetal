@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POPMETAL</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --white: #FAFAF8;
+    --off-white: #F2F1EE;
+    --light-gray: #E8E7E3;
+    --mid-gray: #ACACAC;
+    --charcoal: #1C1C1A;
+    --dark: #0E0E0D;
+    --silver: #C8C8C4;
+    --chrome: #9E9E9A;
+    --line: rgba(0,0,0,0.09);
+    --font: 'Helvetica Neue', 'Helvetica', Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 48px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo img {
+    height: 28px;
+    width: auto;
+    display: block;
+  }
+
+  .nav-logo-text {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--charcoal); }
+
+  section { width: 100%; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px 48px;
+    padding-top: 140px;
+  }
+
+  .hero-wordmark {
+    font-family: var(--font);
+    font-size: clamp(52px, 8vw, 120px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+    color: var(--charcoal);
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+
+  .hero-caption {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    line-height: 1.8;
+    max-width: 220px;
+    border-top: 0.5px solid var(--line);
+    padding-top: 20px;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-image-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center top;
+    position: relative;
+    overflow: hidden;
+    transition: filter 0.4s ease;
+    cursor: pointer;
+  }
+
+  .hero-image-frame:hover { filter: brightness(0.95); }
+
+  /* ─── IMAGE LABELS ─── */
+  .img-label {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    line-height: 1.6;
+    font-weight: 400;
+    max-width: 180px;
+    background: rgba(250,250,248,0.75);
+    padding: 8px 10px;
+    backdrop-filter: blur(4px);
+  }
+
+  .cell-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 2;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    line-height: 1.8;
+    font-weight: 400;
+    background: rgba(250,250,248,0.85);
+    padding: 8px 10px;
+    display: inline-block;
+  }
+
+  /* ─── SPREAD 1 ─── */
+  .spread-1 {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    min-height: 80vh;
+    border-top: 0.5px solid var(--line);
+  }
+
+  .spread-1-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .editorial-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    font-weight: 400;
+  }
+
+  .object-index {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--silver);
+  }
+
+  .big-number {
+    font-size: clamp(80px, 14vw, 200px);
+    font-weight: 700;
+    color: var(--off-white);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .spread-1-right {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: filter 0.4s ease;
+    min-height: 80vh;
+  }
+
+  .spread-1-right:hover { filter: brightness(0.96); }
+
+  .object-title {
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 0.95;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+  }
+
+  .object-desc {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    line-height: 1.9;
+    color: var(--chrome);
+    max-width: 260px;
+    font-weight: 400;
+  }
+
+  /* ─── SPREAD 2 ─── */
+  .spread-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-top: 0.5px solid var(--line);
+  }
+
+  .spread-2-cell {
+    border-right: 0.5px solid var(--line);
+    position: relative;
+    min-height: 560px;
+    overflow: hidden;
+  }
+
+  .spread-2-cell:last-child { border-right: none; }
+
+  .spread-2-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: filter 0.4s ease;
+  }
+
+  .spread-2-img:hover { filter: brightness(0.95); }
+
+  /* ─── STATEMENT ─── */
+  .spread-statement {
+    padding: 120px 48px;
+    border-top: 0.5px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .statement-text {
+    font-size: clamp(18px, 2.2vw, 30px);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--charcoal);
+  }
+
+  .statement-aside {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    line-height: 2;
+    border-left: 0.5px solid var(--line);
+    padding-left: 32px;
+  }
+
+  /* ─── TICKER ─── */
+  .ticker-section {
+    border-top: 0.5px solid var(--line);
+    border-bottom: 0.5px solid var(--line);
+    overflow: hidden;
+    padding: 18px 0;
+    background: var(--white);
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: inline-flex;
+    animation: ticker-scroll 28s linear infinite;
+  }
+
+  .ticker-track span {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    padding-right: 0;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  @keyframes ticker-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── ATMOSPHERIC PHOTO (replaces video) ─── */
+  .atmo-section {
+    position: relative;
+    height: 70vh;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    padding: 48px;
+    transition: filter 0.4s ease;
+    border-top: 0.5px solid var(--line);
+  }
+
+  .atmo-section:hover { filter: brightness(0.96); }
+
+  .atmo-overlay {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+  }
+
+  .atmo-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    background: rgba(250,250,248,0.8);
+    padding: 8px 12px;
+    backdrop-filter: blur(4px);
+    line-height: 1.8;
+  }
+
+  /* ─── OBJECTS GRID ─── */
+  .objects-section {
+    border-top: 0.5px solid var(--line);
+    padding: 80px 0;
+  }
+
+  .objects-header {
+    padding: 0 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .objects-header-title {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chrome);
+  }
+
+  .objects-header-count {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--silver);
+  }
+
+  .objects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .object-card {
+    border-right: 0.5px solid var(--line);
+    border-bottom: 0.5px solid var(--line);
+    cursor: pointer;
+  }
+
+  .object-card:nth-child(3n) { border-right: none; }
+
+  .object-img {
+    aspect-ratio: 3/4;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    transition: filter 0.4s ease;
+  }
+
+  .object-img:hover { filter: brightness(0.96); }
+
+  .object-info {
+    padding: 24px 32px;
+    border-top: 0.5px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .object-name {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .object-ref {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--silver);
+  }
+
+  .object-inquiry {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--silver);
+    padding-bottom: 2px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .object-inquiry:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+  /* ─── FULL BLEED ─── */
+  .full-bleed-spread {
+    border-top: 0.5px solid var(--line);
+    position: relative;
+    height: 80vh;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    padding: 48px;
+    transition: filter 0.4s ease;
+  }
+
+  .full-bleed-spread:hover { filter: brightness(0.97); }
+
+  .full-bleed-overlay {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+  }
+
+  .full-bleed-title {
+    font-size: clamp(40px, 7vw, 100px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    line-height: 0.9;
+    color: var(--white);
+    text-shadow: 0 1px 24px rgba(0,0,0,0.18);
+  }
+
+  .full-bleed-caption {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,250,248,0.75);
+    line-height: 2;
+    text-align: right;
+  }
+
+  /* ─── PROCESS ─── */
+  .process-section {
+    border-top: 0.5px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 60vh;
+  }
+
+  .process-text {
+    padding: 100px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .process-heading {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    margin-bottom: 28px;
+  }
+
+  .process-body {
+    font-size: 12px;
+    line-height: 2;
+    color: var(--chrome);
+    letter-spacing: 0.02em;
+    max-width: 360px;
+  }
+
+  .process-body + .process-body { margin-top: 24px; }
+
+  .process-image {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: filter 0.4s ease;
+    min-height: 60vh;
+  }
+
+  .process-image:hover { filter: brightness(0.96); }
+
+  .vertical-type {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver);
+    position: absolute;
+    right: 24px;
+    bottom: 60px;
+    background: rgba(250,250,248,0.7);
+    padding: 8px 6px;
+  }
+
+  /* ─── DETAIL STRIP ─── */
+  .detail-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 0.5px solid var(--line);
+    height: 44vh;
+  }
+
+  .detail-strip-cell {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: filter 0.4s ease;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .detail-strip-cell:first-child { border-right: 0.5px solid var(--line); }
+  .detail-strip-cell:hover { filter: brightness(0.95); }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    border-top: 0.5px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 50vh;
+  }
+
+  .contact-left {
+    padding: 100px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--chrome);
+    margin-bottom: 48px;
+  }
+
+  .contact-heading {
+    font-size: clamp(24px, 3.5vw, 48px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 36px;
+    text-transform: uppercase;
+  }
+
+  .contact-email {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--chrome);
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--silver);
+    padding-bottom: 4px;
+    display: inline-block;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .contact-email:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+  .contact-right {
+    border-left: 0.5px solid var(--line);
+    padding: 100px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .contact-note {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--chrome);
+    line-height: 2;
+    max-width: 280px;
+  }
+
+  .contact-detail {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver);
+    line-height: 2;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 0.5px solid var(--line);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver);
+  }
+
+  .footer-info {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--silver);
+    text-transform: uppercase;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ─── LIGHTBOX ─── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,9,0.96);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .lightbox.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .lightbox-inner {
+    max-width: 88vw;
+    max-height: 88vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox-inner img {
+    max-width: 80vw;
+    max-height: 84vh;
+    object-fit: contain;
+    display: block;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 32px;
+    right: 48px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(250,250,248,0.4);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: var(--font);
+    transition: color 0.3s ease;
+    z-index: 1001;
+  }
+
+  .lightbox-close:hover { color: rgba(250,250,248,0.85); }
+
+  .lightbox-caption {
+    position: fixed;
+    bottom: 40px;
+    left: 0; right: 0;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(250,250,248,0.25);
+    z-index: 1001;
+  }
+
+  .lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(250,250,248,0.25);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: var(--font);
+    transition: color 0.3s ease;
+    z-index: 1001;
+    padding: 20px;
+  }
+
+  .lightbox-nav:hover { color: rgba(250,250,248,0.6); }
+  .lightbox-nav.prev { left: 20px; }
+  .lightbox-nav.next { right: 20px; }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { gap: 20px; }
+    .nav-links li:nth-child(n+3) { display: none; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 120px 24px 48px; }
+    .hero-right { min-height: 65vh; }
+    .hero-image-frame { min-height: 65vh; }
+
+    .spread-1 { grid-template-columns: 1fr; }
+    .spread-1-left { padding: 48px 24px; }
+    .spread-1-right { min-height: 55vh; }
+
+    .spread-2 { grid-template-columns: 1fr; }
+    .spread-2-cell { border-right: none; border-bottom: 0.5px solid var(--line); min-height: 360px; }
+
+    .spread-statement { grid-template-columns: 1fr; gap: 40px; padding: 80px 24px; }
+    .statement-aside { border-left: none; border-top: 0.5px solid var(--line); padding-left: 0; padding-top: 24px; }
+
+    .atmo-section { height: 55vh; padding: 24px; }
+
+    .objects-grid { grid-template-columns: 1fr 1fr; }
+    .objects-header { padding: 0 24px 40px; }
+    .objects-section { padding: 60px 0; }
+    .object-info { padding: 16px 20px; }
+    .object-card:nth-child(3n) { border-right: 0.5px solid var(--line); }
+    .object-card:nth-child(2n) { border-right: none; }
+
+    .full-bleed-spread { padding: 24px; height: 60vh; }
+    .full-bleed-overlay { flex-direction: column; gap: 24px; align-items: flex-start; }
+    .full-bleed-caption { text-align: left; }
+
+    .process-section { grid-template-columns: 1fr; }
+    .process-text { padding: 60px 24px; }
+    .process-image { min-height: 50vh; }
+
+    .detail-strip { grid-template-columns: 1fr; height: auto; }
+    .detail-strip-cell { height: 44vw; min-height: 200px; }
+    .detail-strip-cell:first-child { border-right: none; border-bottom: 0.5px solid var(--line); }
+
+    .contact-section { grid-template-columns: 1fr; }
+    .contact-left { padding: 60px 24px; }
+    .contact-right { border-left: none; border-top: 0.5px solid var(--line); padding: 60px 24px; }
+
+    footer { padding: 24px; flex-direction: column; gap: 16px; align-items: flex-start; }
+    .footer-info { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="POPMETAL Photos /PopMetalLogo.png" alt="POPMETAL" onerror="this.style.display='none'">
+    <span class="nav-logo-text">Popmetal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#index">Index</a></li>
+    <li><a href="#objects">Objects</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="index">
+  <div class="hero-left fade-in">
+    <div>
+      <div class="hero-wordmark">Pop<br>Metal</div>
+      <div class="hero-caption">
+        Wearable objects constructed<br>
+        from reclaimed aluminum components.<br>
+        <br>
+        Assembled in Los Angeles.
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-frame"
+         style="background-image: url('POPMETAL Photos /Bag_Model1.jpeg'); background-position: center center;"
+         data-lightbox="0"
+         data-img="POPMETAL Photos /Bag_Model1.jpeg"
+         data-caption="PM-01 — The Bag · Gallery editorial">
+      <div class="img-label">POPMETAL<br>SS25 — No. 01</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SPREAD 1 — COLLECTION INDEX -->
+<section class="spread-1 fade-in">
+  <div class="spread-1-left">
+    <div>
+      <div class="editorial-label" style="margin-bottom:60px;">Collection Index</div>
+      <div class="object-title">Industrial<br>Material<br>Translated.</div>
+      <div class="object-desc">
+        Three primary objects.<br>
+        Each hand-assembled.<br>
+        Each designed for permanence.
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top: 0.5px solid var(--line); padding-top:16px;">
+        <span class="object-index">PM-01</span>
+        <span class="editorial-label">The Bag</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top: 0.5px solid var(--line); padding-top:16px;">
+        <span class="object-index">PM-02</span>
+        <span class="editorial-label">The Belt</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top: 0.5px solid var(--line); padding-top:16px;">
+        <span class="object-index">PM-03</span>
+        <span class="editorial-label">The Bra</span>
+      </div>
+    </div>
+    <div class="big-number">3</div>
+  </div>
+  <div class="spread-1-right"
+       style="background-image: url('POPMETAL Photos /Bag_Studio1.jpg');"
+       data-lightbox="1"
+       data-img="POPMETAL Photos /Bag_Studio1.jpg"
+       data-caption="PM-01 — The Bag · Studio">
+    <div class="img-label">PM-01 — The Bag<br>Reclaimed aluminum</div>
+  </div>
+</section>
+
+
+<!-- SPREAD 2 — THREE EDITORIAL IMAGES -->
+<section class="spread-2 fade-in" id="objects">
+
+  <div class="spread-2-cell">
+    <div class="spread-2-img"
+         style="background-image: url('POPMETAL Photos /Tabs_Closeup.jpeg'); background-position: center;"
+         data-lightbox="2"
+         data-img="POPMETAL Photos /Tabs_Closeup.jpeg"
+         data-caption="Material — Reclaimed aluminum tabs · Source"></div>
+    <div class="cell-caption">
+      Reclaimed aluminum<br>
+      Raw material<br>
+      PM-01
+    </div>
+  </div>
+
+  <div class="spread-2-cell">
+    <div class="spread-2-img"
+         style="background-image: url('POPMETAL Photos /Belt_OnModel.jpg'); background-position: center top;"
+         data-lightbox="3"
+         data-img="POPMETAL Photos /Belt_OnModel.jpg"
+         data-caption="PM-02 — The Belt · On model"></div>
+    <div class="cell-caption">
+      PM-02 — The Belt<br>
+      On model
+    </div>
+  </div>
+
+  <div class="spread-2-cell">
+    <div class="spread-2-img"
+         style="background-image: url('POPMETAL Photos /BraTop_Festival.jpg'); background-position: center top;"
+         data-lightbox="4"
+         data-img="POPMETAL Photos /BraTop_Festival.jpg"
+         data-caption="PM-03 — The Bra · Worn editorial"></div>
+    <div class="cell-caption">
+      PM-03 — The Bra<br>
+      Wearable sculpture
+    </div>
+  </div>
+
+</section>
+
+
+<!-- EDITORIAL STATEMENT -->
+<section class="spread-statement fade-in">
+  <div class="statement-text">
+    "Industrial material translated into<br>
+    personal ornament. Each object carries<br>
+    the weight of its construction."
+  </div>
+  <div class="statement-aside">
+    Hand-assembled<br>
+    Reclaimed components<br>
+    Designed for daily wear<br>
+    <br>
+    Assembled in Los Angeles<br>
+    Each piece unique
+  </div>
+</section>
+
+
+<!-- TICKER -->
+<div class="ticker-section">
+  <div class="ticker-track">
+    <span>Reclaimed Aluminum &nbsp;·&nbsp; Hand-Assembled &nbsp;·&nbsp; Los Angeles &nbsp;·&nbsp; Wearable Objects &nbsp;·&nbsp; Limited Edition &nbsp;·&nbsp; Pop Metal &nbsp;·&nbsp; Industrial Material &nbsp;·&nbsp; Designed for Permanence &nbsp;·&nbsp; SS25 &nbsp;·&nbsp; Inquire to Acquire &nbsp;·&nbsp;</span>
+    <span aria-hidden="true">Reclaimed Aluminum &nbsp;·&nbsp; Hand-Assembled &nbsp;·&nbsp; Los Angeles &nbsp;·&nbsp; Wearable Objects &nbsp;·&nbsp; Limited Edition &nbsp;·&nbsp; Pop Metal &nbsp;·&nbsp; Industrial Material &nbsp;·&nbsp; Designed for Permanence &nbsp;·&nbsp; SS25 &nbsp;·&nbsp; Inquire to Acquire &nbsp;·&nbsp;</span>
+  </div>
+</div>
+
+
+<!-- ATMOSPHERIC IMAGE -->
+<div class="atmo-section fade-in"
+     style="background-image: url('POPMETAL Photos /Bag_Model4.jpeg'); background-position: center 20%;"
+     data-lightbox="5"
+     data-img="POPMETAL Photos /Bag_Model4.jpeg"
+     data-caption="PM-01 — The Bag · Los Angeles editorial">
+  <div class="atmo-overlay">
+    <div class="atmo-label">
+      PM-01 — The Bag<br>
+      Los Angeles
+    </div>
+    <div class="atmo-label" style="text-align:right;">
+      SS25 Editorial
+    </div>
+  </div>
+</div>
+
+
+<!-- OBJECT CATALOG -->
+<section class="objects-section fade-in">
+  <div class="objects-header">
+    <span class="objects-header-title">Object Catalog</span>
+    <span class="objects-header-count">Three Objects — SS25</span>
+  </div>
+  <div class="objects-grid">
+
+    <div class="object-card">
+      <div class="object-img"
+           style="background-image: url('POPMETAL Photos /Bag_Studio2.jpg');"
+           data-lightbox="6"
+           data-img="POPMETAL Photos /Bag_Studio2.jpg"
+           data-caption="PM-01 — The Bag · Studio"></div>
+      <div class="object-info">
+        <div>
+          <span class="object-name">The Bag</span>
+          <span class="object-ref">PM-01 — SS25</span>
+        </div>
+        <a href="mailto:dellachristinesmith@gmail.com?subject=Inquiry — PM-01 The Bag" class="object-inquiry">Inquire</a>
+      </div>
+    </div>
+
+    <div class="object-card">
+      <div class="object-img"
+           style="background-image: url('POPMETAL Photos /Belt_Studio1.jpg'); background-position: center;"
+           data-lightbox="7"
+           data-img="POPMETAL Photos /Belt_Studio1.jpg"
+           data-caption="PM-02 — The Belt · Studio"></div>
+      <div class="object-info">
+        <div>
+          <span class="object-name">The Belt</span>
+          <span class="object-ref">PM-02 — SS25</span>
+        </div>
+        <a href="mailto:dellachristinesmith@gmail.com?subject=Inquiry — PM-02 The Belt" class="object-inquiry">Inquire</a>
+      </div>
+    </div>
+
+    <div class="object-card">
+      <div class="object-img"
+           style="background-image: url('POPMETAL Photos /hero-editorial.jpg'); background-position: center;"
+           data-lightbox="8"
+           data-img="POPMETAL Photos /hero-editorial.jpg"
+           data-caption="PM-03 — The Bra · Editorial"></div>
+      <div class="object-info">
+        <div>
+          <span class="object-name">The Bra</span>
+          <span class="object-ref">PM-03 — SS25</span>
+        </div>
+        <a href="mailto:dellachristinesmith@gmail.com?subject=Inquiry — PM-03 The Bra" class="object-inquiry">Inquire</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FULL BLEED STREET STYLE -->
+<section class="full-bleed-spread fade-in"
+         style="background-image: url('POPMETAL Photos /Bag_Model2.jpg'); background-position: center;"
+         data-lightbox="9"
+         data-img="POPMETAL Photos /Bag_Model2.jpg"
+         data-caption="PM-01 — The Bag · Worn daily">
+  <div class="full-bleed-overlay">
+    <div class="full-bleed-title">Worn<br>Daily.</div>
+    <div class="full-bleed-caption">
+      Object in environment<br>
+      SS25 Editorial<br>
+      Los Angeles
+    </div>
+  </div>
+</section>
+
+
+<!-- PROCESS SECTION -->
+<section class="process-section fade-in" id="process">
+  <div class="process-text">
+    <div>
+      <div class="process-heading">Material & Process</div>
+      <div class="process-body">
+        Each object is assembled by hand using reclaimed aluminum components sourced through community collection and industrial recycling streams.
+      </div>
+      <div class="process-body" style="margin-top:24px;">
+        The aluminum tab is an overlooked industrial component — modular, tactile, architectural. In repetition it becomes something else entirely.
+      </div>
+      <div class="process-body" style="margin-top:24px;">
+        Designed as wearable objects with permanence, tactility, and narrative.
+      </div>
+    </div>
+    <div>
+      <div style="border-top: 0.5px solid var(--line); padding-top:32px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+          <span class="editorial-label">Material</span>
+          <span class="object-index">Reclaimed aluminum</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+          <span class="editorial-label">Assembly</span>
+          <span class="object-index">Hand-linked</span>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span class="editorial-label">Origin</span>
+          <span class="object-index">Los Angeles, CA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="process-image"
+       style="background-image: url('POPMETAL Photos /Early product development.jpg'); background-size: cover; background-position: center;"
+       data-lightbox="10"
+       data-img="POPMETAL Photos /Early product development.jpg"
+       data-caption="Material & Process — Early product development">
+    <div class="vertical-type">Handwork — Assembly — Los Angeles</div>
+  </div>
+</section>
+
+
+<!-- DETAIL CLOSEUP STRIP -->
+<div class="detail-strip fade-in">
+  <div class="detail-strip-cell"
+       style="background-image: url('POPMETAL Photos /pm01-closeup.jpg');"
+       data-lightbox="11"
+       data-img="POPMETAL Photos /pm01-closeup.jpg"
+       data-caption="PM-01 — Surface detail · Reflective aluminum">
+  </div>
+  <div class="detail-strip-cell"
+       style="background-image: url('POPMETAL Photos /Bag_Model3.jpg'); background-position: center 30%;"
+       data-lightbox="12"
+       data-img="POPMETAL Photos /Bag_Model3.jpg"
+       data-caption="PM-01 — The Bag · Editorial">
+  </div>
+</div>
+
+
+<!-- CONTACT -->
+<section class="contact-section fade-in" id="contact">
+  <div class="contact-left">
+    <div class="contact-label">Acquisition & Inquiry</div>
+    <div class="contact-heading">Request<br>Acquisition</div>
+    <a href="mailto:dellachristinesmith@gmail.com" class="contact-email">dellachristinesmith@gmail.com</a>
+  </div>
+  <div class="contact-right">
+    <div class="contact-note">
+      For acquisition inquiries and custom commissions. All pieces are made to order. Each object is unique and produced in limited quantity.
+      <br><br>
+      Response within 48 hours.
+    </div>
+    <div class="contact-detail">
+      POPMETAL Studio<br>
+      Los Angeles, California<br>
+      <br>
+      Private order requests welcome.<br>
+      Custom commissions accepted.
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">POPMETAL — SS25</span>
+  <div class="footer-info">
+    Wearable Objects — Los Angeles<br>
+    All pieces hand-assembled
+  </div>
+</footer>
+
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">Close — ESC</button>
+  <button class="lightbox-nav prev" id="lightbox-prev">← Prev</button>
+  <button class="lightbox-nav next" id="lightbox-next">Next →</button>
+  <div class="lightbox-inner" id="lightbox-display">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+
+<script>
+  // ─── LIGHTBOX ───────────────────────────────────
+  const lightboxItems = [];
+  document.querySelectorAll('[data-lightbox]').forEach(el => {
+    const idx = parseInt(el.getAttribute('data-lightbox'));
+    const caption = el.getAttribute('data-caption') || '';
+    const img = el.getAttribute('data-img') || '';
+    lightboxItems[idx] = { el, caption, img };
+    el.addEventListener('click', () => openLightbox(idx));
+  });
+
+  let currentIdx = 0;
+  const lb = document.getElementById('lightbox');
+  const lbClose = document.getElementById('lightbox-close');
+  const lbCaption = document.getElementById('lightbox-caption');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbPrev = document.getElementById('lightbox-prev');
+  const lbNext = document.getElementById('lightbox-next');
+  let scrollPos = 0;
+
+  function openLightbox(idx) {
+    currentIdx = idx;
+    scrollPos = window.scrollY;
+    const item = lightboxItems[idx];
+    if (!item) return;
+    lbImg.src = item.img;
+    lbImg.alt = item.caption;
+    lbCaption.textContent = item.caption;
+    lb.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lb.classList.remove('active');
+    document.body.style.overflow = '';
+    window.scrollTo(0, scrollPos);
+    lbImg.src = '';
+  }
+
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navigate(-1);
+    if (e.key === 'ArrowRight') navigate(1);
+  });
+
+  function navigate(dir) {
+    const keys = Object.keys(lightboxItems).map(Number).filter(k => lightboxItems[k]).sort((a,b) => a - b);
+    const ci = keys.indexOf(currentIdx);
+    const ni = (ci + dir + keys.length) % keys.length;
+    openLightbox(keys[ni]);
+  }
+
+  lbPrev.addEventListener('click', () => navigate(-1));
+  lbNext.addEventListener('click', () => navigate(1));
+
+  // ─── SCROLL FADE-IN ──────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.06 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
